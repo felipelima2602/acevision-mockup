@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AceVision â App Mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #4CAF50;
+    --green-dark: #388E3C;
+    --green-light: #A5D6A7;
+    --green-bg: #E8F5E9;
+    --blue: #1565C0;
+    --blue-light: #E3F2FD;
+    --yellow: #FFC107;
+    --yellow-bg: #FFF9C4;
+    --grey-50: #FAFAFA;
+    --grey-100: #F5F5F5;
+    --grey-200: #EEEEEE;
+    --grey-300: #E0E0E0;
+    --grey-400: #BDBDBD;
+    --grey-500: #9E9E9E;
+    --grey-600: #757575;
+    --grey-700: #616161;
+    --grey-800: #424242;
+    --grey-900: #212121;
+    --error: #D32F2F;
+    --surface: #FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 999px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #1A1A2E;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 40px;
+  }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    color: white;
+  }
+  .page-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .page-header h1 span { color: var(--green); }
+  .page-header p { color: #888; margin-top: 6px; font-size: 0.95rem; }
+
+  /* Screen nav */
+  .screen-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .screen-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    color: white;
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .screen-btn:hover, .screen-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  /* Phone frame */
+  .phone-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .phone-label {
+    color: #888;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .phone {
+    width: 320px;
+    height: 640px;
+    background: #0A0A0A;
+    border-radius: 44px;
+    padding: 14px;
+    box-shadow: 0 0 0 2px #333, 0 24px 60px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+  }
+  .phone-notch {
+    width: 100px;
+    height: 24px;
+    background: #0A0A0A;
+    border-radius: 0 0 14px 14px;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .phone-notch .camera { width: 10px; height: 10px; background: #1a1a1a; border-radius: 50%; border: 1px solid #333; }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--grey-50);
+    border-radius: 32px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .screen { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+  .screen.active { display: flex; }
+
+  /* Status bar */
+  .status-bar {
+    height: 28px;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
+  .status-bar .time { color: white; font-size: 11px; font-weight: 600; }
+  .status-bar .icons { color: white; font-size: 11px; display: flex; gap: 4px; }
+  .status-bar.dark { background: var(--grey-900); }
+  .status-bar.transparent { background: transparent; position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+
+  /* âââ SPLASH âââââââââââââââââââââââââââââââââââââââ */
+  .splash {
+    background: linear-gradient(160deg, var(--green-dark) 0%, #1B5E20 60%, #0D3B12 100%);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .splash-icon {
+    width: 80px; height: 80px;
+    background: white;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .splash h1 { color: white; font-size: 2rem; font-weight: 800; letter-spacing: -1px; }
+  .splash p { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+  .splash-loader {
+    margin-top: 40px;
+    width: 36px; height: 36px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* âââ LOGIN ââââââââââââââââââââââââââââââââââââââââ */
+  .login-screen {
+    background: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px 20px;
+    overflow-y: auto;
+  }
+  .login-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    margin-top: 8px;
+  }
+  .login-logo .icon {
+    width: 56px; height: 56px;
+    background: var(--green-bg);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .login-logo h2 { font-size: 1.5rem; font-weight: 800; color: var(--grey-900); }
+  .login-logo span { font-size: 0.78rem; color: var(--grey-500); }
+  .form-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .text-field {
+    border: 1.5px solid var(--grey-300);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: var(--grey-800);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+    pointer-events: none;
+    position: relative;
+  }
+  .text-field.focused { border-color: var(--green); }
+  .text-field-wrap { position: relative; }
+  .text-field-label {
+    position: absolute;
+    top: -8px; left: 10px;
+    background: white;
+    padding: 0 4px;
+    font-size: 0.7rem;
+    color: var(--green);
+    font-weight: 600;
+  }
+  .text-field-icon {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--grey-400);
+    font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 4px 14px rgba(76,175,80,0.35);
+    margin-bottom: 12px;
+  }
+  .btn-outline {
+    background: white;
+    color: var(--grey-800);
+    border: 1.5px solid var(--grey-300);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .google-icon { font-size: 16px; }
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .divider hr { flex: 1; border: none; border-top: 1px solid var(--grey-200); }
+  .divider span { color: var(--grey-400); font-size: 0.75rem; }
+  .link-row { text-align: center; font-size: 0.78rem; color: var(--grey-500); }
+  .link-row a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+  .forgot-link { text-align: right; font-size: 0.75rem; color: var(--green-dark); font-weight: 600; margin-top: -6px; margin-bottom: 16px; }
+
+  /* âââ HOME âââââââââââââââââââââââââââââââââââââââââ */
+  .top-app-bar {
+    background: var(--green);
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .top-app-bar .title { color: white; font-size: 1.1rem; font-weight: 700; }
+  .top-app-bar .avatar {
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; font-weight: 700;
+  }
+  .top-app-bar .search-icon { color: rgba(255,255,255,0.8); font-size: 18px; }
+  .top-app-bar .bar-actions { display: flex; gap: 12px; align-items: center; }
+  .home-content {
+    flex: 1; overflow-y: auto;
+    background: var(--grey-100);
+    padding-bottom: 80px;
+  }
+  .section-header {
+    padding: 16px 16px 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .section-header h3 { font-size: 0.85rem; font-weight: 700; color: var(--grey-700); text-transform: uppercase; letter-spacing: 0.5px; }
+  .section-header span { font-size: 0.75rem; color: var(--green-dark); font-weight: 600; }
+  .stats-row {
+    display: flex; gap: 10px;
+    padding: 0 16px 16px;
+  }
+  .stat-card {
+    flex: 1;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .stat-card .val { font-size: 1.4rem; font-weight: 800; color: var(--green-dark); }
+  .stat-card .lbl { font-size: 0.65rem; color: var(--grey-500); margin-top: 2px; }
+  .video-card {
+    background: white;
+    border-radius: var(--radius-md);
+    margin: 0 16px 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .video-thumb {
+    height: 130px;
+    background: linear-gradient(135deg, #1a3a1a 0%, #2d6a2d 50%, #1a3a1a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .video-thumb .play-btn {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: var(--green-dark);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .video-thumb .duration-badge {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(0,0,0,0.7);
+    color: white; font-size: 0.65rem; font-weight: 600;
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .court-lines {
+    position: absolute; inset: 0;
+    opacity: 0.3;
+  }
+  .video-info { padding: 10px 12px; }
+  .video-title { font-size: 0.85rem; font-weight: 700; color: var(--grey-900); margin-bottom: 4px; }
+  .video-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--grey-500);
+  }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: var(--radius-full);
+    font-size: 0.65rem; font-weight: 700;
+  }
+  .chip-ready { background: var(--green-bg); color: var(--green-dark); }
+  .chip-analyzing { background: #FFF3E0; color: #E65100; }
+  .chip-uploaded { background: var(--blue-light); color: var(--blue); }
+  .chip-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .fab {
+    position: absolute;
+    bottom: 70px; right: 16px;
+    width: 52px; height: 52px;
+    background: var(--green);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(76,175,80,0.5);
+    color: white; font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* âââ BOTTOM NAV âââââââââââââââââââââââââââââââââââ */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 64px;
+    background: white;
+    border-top: 1px solid var(--grey-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 9px; color: var(--grey-400); font-weight: 600;
+    cursor: pointer; padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s;
+  }
+  .nav-item.active { color: var(--green-dark); }
+  .nav-item .nav-icon { font-size: 20px; }
+  .nav-item.active .nav-icon-bg {
+    background: var(--green-bg);
+    border-radius: var(--radius-full);
+    padding: 2px 14px;
+  }
+
+  /* âââ UPLOAD âââââââââââââââââââââââââââââââââââââââ */
+  .upload-screen {
+    flex: 1;
+    background: var(--grey-50);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .upload-bar {
+    background: white;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--grey-200);
+    flex-shrink: 0;
+  }
+  .upload-bar .back { color: var(--grey-600); font-size: 20px; }
+  .upload-bar .title { font-size: 1rem; font-weight: 700; color: var(--grey-900); }
+  .upload-content { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .upload-zone {
+    border: 2px dashed var(--grey-300);
+    border-radius: var(--radius-lg);
+    padding: 32px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-zone .upload-icon { font-size: 40px; color: var(--grey-300); }
+  .upload-zone .upload-text { font-size: 0.85rem; font-weight: 600; color: var(--grey-600); text-align: center; }
+  .upload-zone .upload-sub { font-size: 0.72rem; color: var(--grey-400); text-align: center; }
+  .upload-zone.has-file {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+  .upload-zone.has-file .upload-icon { color: var(--green); }
+  .upload-zone.has-file .upload-text { color: var(--green-dark); }
+  .card { background: white; border-radius: var(--radius-md); padding: 14px; box-shadow: var(--shadow); }
+  .card-label { font-size: 0.72rem; font-weight: 700; color: var(--grey-500); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .input-field {
+    border: 1.5px solid var(--grey-300);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    color: var(--grey-800);
+    width: 100%;
+  }
+  .input-field.focused { border-color: var(--green); }
+  .option-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .option-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem; font-weight: 600;
+    border: 1.5px solid var(--grey-300);
+    color: var(--grey-600);
+    cursor: pointer;
+  }
+  .option-chip.selected {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+  .upload-btn {
+    background: var(--green);
+    color: white; font-weight: 700;
+    border: none; border-radius: var(--radius-sm);
+    padding: 14px; width: 100%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(76,175,80,0.35);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  /* âââ ANALYSIS âââââââââââââââââââââââââââââââââââââ */
+  .analysis-screen { flex: 1; background: var(--grey-50); overflow: hidden; display: flex; flex-direction: column; }
+  .analysis-content { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .video-preview-card {
+    background: linear-gradient(135deg, #1a3a1a, #2d6a2d);
+    border-radius: var(--radius-md);
+    height: 140px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-preview-card .big-play { font-size: 36px; color: white; opacity: 0.9; }
+  .video-preview-card .video-title-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 10px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white; font-size: 0.8rem; font-weight: 700;
+  }
+  .analysis-progress {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .progress-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .progress-title { font-size: 0.85rem; font-weight: 700; color: var(--grey-800); }
+  .progress-pct { font-size: 0.85rem; font-weight: 800; color: var(--green-dark); }
+  .progress-bar-bg {
+    height: 8px; background: var(--grey-200);
+    border-radius: var(--radius-full); overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    width: 73%;
+  }
+  .progress-steps { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .progress-step { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; }
+  .step-icon { font-size: 14px; width: 20px; text-align: center; }
+  .step-text { color: var(--grey-600); }
+  .step-done { color: var(--green-dark); font-weight: 600; }
+  .step-active { color: var(--grey-800); font-weight: 700; }
+  .points-list { background: white; border-radius: var(--radius-md); box-shadow: var(--shadow); overflow: hidden; }
+  .points-header { padding: 12px 14px; border-bottom: 1px solid var(--grey-100); font-size: 0.82rem; font-weight: 700; color: var(--grey-700); display: flex; align-items: center; justify-content: space-between; }
+  .point-item { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--grey-50); gap: 10px; }
+  .point-item:last-child { border-bottom: none; }
+  .point-num { width: 24px; height: 24px; border-radius: 50%; background: var(--green-bg); color: var(--green-dark); font-size: 0.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .point-info { flex: 1; }
+  .point-duration { font-size: 0.8rem; font-weight: 700; color: var(--grey-800); }
+  .point-time { font-size: 0.68rem; color: var(--grey-400); margin-top: 1px; }
+  .point-edit { font-size: 14px; color: var(--grey-400); }
+
+  /* âââ PROFILE ââââââââââââââââââââââââââââââââââââââ */
+  .profile-screen { flex: 1; background: var(--grey-50); overflow: hidden; display: flex; flex-direction: column; }
+  .profile-header-bg {
+    background: linear-gradient(160deg, var(--green-dark), var(--green));
+    padding: 20px 20px 36px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .profile-avatar {
+    width: 68px; height: 68px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; color: var(--green-dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .profile-name { color: white; font-size: 1.1rem; font-weight: 800; }
+  .profile-email { color: rgba(255,255,255,0.75); font-size: 0.75rem; }
+  .plan-badge {
+    background: var(--yellow);
+    color: #5D4037;
+    font-size: 0.7rem; font-weight: 800;
+    padding: 3px 10px; border-radius: var(--radius-full);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .profile-content { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: -20px; }
+  .profile-stats-row { display: flex; gap: 10px; }
+  .profile-stat {
+    flex: 1; background: white; border-radius: var(--radius-md);
+    padding: 12px; text-align: center; box-shadow: var(--shadow);
+  }
+  .profile-stat .val { font-size: 1.3rem; font-weight: 800; color: var(--grey-900); }
+  .profile-stat .lbl { font-size: 0.65rem; color: var(--grey-400); margin-top: 2px; }
+  .menu-section { background: white; border-radius: var(--radius-md); box-shadow: var(--shadow); overflow: hidden; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-bottom: 1px solid var(--grey-50);
+    cursor: pointer;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-icon { font-size: 18px; width: 28px; text-align: center; }
+  .menu-text { flex: 1; font-size: 0.83rem; font-weight: 600; color: var(--grey-800); }
+  .menu-arrow { font-size: 12px; color: var(--grey-300); }
+  .menu-item.danger .menu-text { color: var(--error); }
+  .menu-item.danger .menu-icon { color: var(--error); }
+  .upgrade-card {
+    background: linear-gradient(135deg, #1565C0, #0D47A1);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: 0 4px 16px rgba(21,101,192,0.35);
+  }
+  .upgrade-card h4 { color: white; font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
+  .upgrade-card p { color: rgba(255,255,255,0.75); font-size: 0.72rem; margin-bottom: 10px; }
+  .upgrade-btn {
+    background: var(--yellow);
+    color: #3E2723;
+    border: none; border-radius: var(--radius-sm);
+    padding: 8px 16px; font-size: 0.78rem; font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: center;
+    max-width: 800px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; color: #aaa;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>ð¾ Ace<span>Vision</span></h1>
+  <p>Mockup interativo das telas do aplicativo Android</p>
+</div>
+
+<!-- Screen selector -->
+<div class="screen-nav">
+  <button class="screen-btn active" onclick="showScreen('splash')">ð« Splash</button>
+  <button class="screen-btn" onclick="showScreen('login')">ð Login</button>
+  <button class="screen-btn" onclick="showScreen('home')">ð  Home</button>
+  <button class="screen-btn" onclick="showScreen('upload')">ð¤ Upload</button>
+  <button class="screen-btn" onclick="showScreen('analysis')">ð¬ AnÃ¡lise</button>
+  <button class="screen-btn" onclick="showScreen('tracking')">ð¯ Shot Tracking</button>
+  <button class="screen-btn" onclick="showScreen('dashboard')">ð Dashboard</button>
+  <button class="screen-btn" onclick="showScreen('profile')">ð¤ Perfil</button>
+</div>
+
+<div class="phone-container">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"><div class="camera"></div></div>
+      <div class="phone-screen">
+
+        <!-- STATUS BAR -->
+        <div class="status-bar" id="statusBar">
+          <span class="time">9:41</span>
+          <div class="icons"><span>âââ</span><span>WiFi</span><span>ð</span></div>
+        </div>
+
+        <!-- âââââââââââ SPLASH âââââââââââ -->
+        <div class="screen active" id="screen-splash">
+          <div class="splash" style="flex:1">
+            <div class="splash-icon">ð¾</div>
+            <h1>AceVision</h1>
+            <p>AnÃ¡lise inteligente de tÃªnis</p>
+            <div class="splash-loader"></div>
+          </div>
+        </div>
+
+        <!-- âââââââââââ LOGIN âââââââââââ -->
+        <div class="screen" id="screen-login">
+          <div class="login-screen">
+            <div class="login-logo">
+              <div class="icon">ð¾</div>
+              <h2>AceVision</h2>
+              <span>Entre para analisar suas partidas</span>
+            </div>
+
+            <div class="form-group">
+              <div class="text-field-wrap">
+                <span class="text-field-label">E-mail</span>
+                <div class="text-field focused" style="padding-right:36px">felipe@email.com</div>
+                <span class="text-field-icon">â</span>
+              </div>
+              <div class="text-field-wrap">
+                <span class="text-field-label" style="color:var(--grey-400)">Senha</span>
+                <div class="text-field" style="padding-right:36px;color:var(--grey-300)">â¢â¢â¢â¢â¢â¢â¢â¢</div>
+                <span class="text-field-icon">ð</span>
+              </div>
+            </div>
+
+            <div class="forgot-link">Esqueceu a senha?</div>
+
+            <button class="btn-primary">Entrar</button>
+
+            <div class="divider">
+              <hr/><span>ou continue com</span><hr/>
+            </div>
+
+            <button class="btn-outline">
+              <span class="google-icon">G</span>
+              <span>Entrar com Google</span>
+            </button>
+
+            <div class="link-row">
+              NÃ£o tem conta? <a href="#">Criar conta</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- âââââââââââ HOME âââââââââââ -->
+        <div class="screen" id="screen-home">
+          <div class="top-app-bar">
+            <span class="title">ð¾ AceVision</span>
+            <div class="bar-actions">
+              <span class="search-icon">ð</span>
+              <div class="avatar">F</div>
+            </div>
+          </div>
+
+          <div class="home-content" style="position:relative">
+            <!-- Stats row -->
+            <div class="section-header" style="padding-top:14px">
+              <h3>Resumo do mÃªs</h3>
+              <span>Junho</span>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card"><div class="val">7</div><div class="lbl">VÃ­deos</div></div>
+              <div class="stat-card"><div class="val">142</div><div class="lbl">Pontos</div></div>
+              <div class="stat-card"><div class="val">2h 18m</div><div class="lbl">Editado</div></div>
+            </div>
+
+            <!-- Videos list -->
+            <div class="section-header">
+              <h3>Meus VÃ­deos</h3>
+              <span>Ver todos</span>
+            </div>
+
+            <!-- Video card 1 -->
+            <div class="video-card">
+              <div class="video-thumb">
+                <svg class="court-lines" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="15" width="240" height="100" fill="none" stroke="white" stroke-width="1.5"/>
+                  <line x1="160" y1="15" x2="160" y2="115" stroke="white" stroke-width="1.5"/>
+                  <rect x="90" y="15" width="140" height="50" fill="none" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="65" x2="280" y2="65" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <div class="play-btn">â¶</div>
+                <div class="duration-badge">1:23:45</div>
+              </div>
+              <div class="video-info">
+                <div class="video-title">Partida vs Rafael - Quadra 3</div>
+                <div class="video-meta">
+                  <span>23 pontos detectados â¢ 28 min editado</span>
+                  <span class="status-chip chip-ready"><span class="chip-dot"></span>Pronto</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video card 2 -->
+            <div class="video-card">
+              <div class="video-thumb" style="background:linear-gradient(135deg,#1a1a3a,#2d2d6a)">
+                <svg class="court-lines" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="15" width="240" height="100" fill="none" stroke="white" stroke-width="1.5"/>
+                  <line x1="160" y1="15" x2="160" y2="115" stroke="white" stroke-width="1.5"/>
+                  <rect x="90" y="15" width="140" height="50" fill="none" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="65" x2="280" y2="65" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <div class="play-btn">â³</div>
+                <div class="duration-badge">0:45:12</div>
+              </div>
+              <div class="video-info">
+                <div class="video-title">Treino - Sexta-feira</div>
+                <div class="video-meta">
+                  <span>Analisando... 73%</span>
+                  <span class="status-chip chip-analyzing"><span class="chip-dot"></span>Analisando</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video card 3 -->
+            <div class="video-card">
+              <div class="video-thumb" style="background:linear-gradient(135deg,#2a1a0a,#5a3a1a)">
+                <svg class="court-lines" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="15" width="240" height="100" fill="none" stroke="white" stroke-width="1.5"/>
+                  <line x1="160" y1="15" x2="160" y2="115" stroke="white" stroke-width="1.5"/>
+                  <rect x="90" y="15" width="140" height="50" fill="none" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="65" x2="280" y2="65" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <div class="play-btn">â¶</div>
+                <div class="duration-badge">2:01:08</div>
+              </div>
+              <div class="video-info">
+                <div class="video-title">Torneio Municipal - Semifinal</div>
+                <div class="video-meta">
+                  <span>Carregado â¢ Aguardando anÃ¡lise</span>
+                  <span class="status-chip chip-uploaded"><span class="chip-dot"></span>Enviado</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAB -->
+            <div class="fab">ï¼</div>
+          </div>
+
+          <!-- Bottom nav -->
+          <div class="bottom-nav">
+            <div class="nav-item active">
+              <div class="nav-icon-bg"><div class="nav-icon">ð </div></div>
+              <span>InÃ­cio</span>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">ð¬</div>
+              <span>VÃ­deos</span>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">ð</div>
+              <span>AnÃ¡lises</span>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">ð¤</div>
+              <span>Perfil</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- âââââââââââ UPLOAD âââââââââââ -->
+        <div class="screen" id="screen-upload">
+          <div class="upload-screen">
+            <div class="upload-bar">
+              <span class="back">â</span>
+              <span class="title">Novo VÃ­deo</span>
+            </div>
+            <div class="upload-content">
+              <!-- Drop zone com arquivo selecionado -->
+              <div class="upload-zone has-file">
+                <span class="upload-icon">ð¬</span>
+                <div class="upload-text">partida_26_junho.mp4</div>
+                <div class="upload-sub">1.2 GB Â· 1:23:45 Â· 1080p</div>
+              </div>
+
+              <!-- TÃ­tulo -->
+              <div class="card">
+                <div class="card-label">TÃ­tulo do VÃ­deo</div>
+                <div class="input-field focused">Partida vs Rafael - Quadra 3</div>
+              </div>
+
+              <!-- Qualidade de exportaÃ§Ã£o -->
+              <div class="card">
+                <div class="card-label">Qualidade de ExportaÃ§Ã£o</div>
+                <div class="option-row">
+                  <div class="option-chip">720p</div>
+                  <div class="option-chip selected">1080p</div>
+                  <div class="option-chip">Original</div>
+                </div>
+              </div>
+
+              <!-- Tipo de quadra -->
+              <div class="card">
+                <div class="card-label">SuperfÃ­cie</div>
+                <div class="option-row">
+                  <div class="option-chip selected">ðµ Hard</div>
+                  <div class="option-chip">ð« Saibro</div>
+                  <div class="option-chip">ð¿ Grama</div>
+                </div>
+              </div>
+
+              <button class="upload-btn">
+                <span>â¬</span>
+                <span>Enviar e Analisar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- âââââââââââ ANALYSIS âââââââââââ -->
+        <div class="screen" id="screen-analysis">
+          <div class="analysis-screen">
+            <div class="upload-bar">
+              <span class="back">â</span>
+              <span class="title">AnÃ¡lise de VÃ­deo</span>
+            </div>
+            <div class="analysis-content">
+
+              <!-- Video preview -->
+              <div class="video-preview-card">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.3" viewBox="0 0 320 140">
+                  <rect x="40" y="15" width="240" height="110" fill="none" stroke="white" stroke-width="2"/>
+                  <line x1="160" y1="15" x2="160" y2="125" stroke="white" stroke-width="2"/>
+                  <rect x="90" y="15" width="140" height="55" fill="none" stroke="white" stroke-width="1.5"/>
+                  <line x1="40" y1="70" x2="280" y2="70" stroke="white" stroke-width="2"/>
+                </svg>
+                <div class="big-play">â¶</div>
+                <div class="video-title-overlay">Partida vs Rafael - Quadra 3 Â· 1:23:45</div>
+              </div>
+
+              <!-- Progress -->
+              <div class="analysis-progress">
+                <div class="progress-header">
+                  <span class="progress-title">ð¬ Analisando vÃ­deo...</span>
+                  <span class="progress-pct">73%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-steps">
+                  <div class="progress-step">
+                    <span class="step-icon">â</span>
+                    <span class="step-text step-done">ExtraÃ§Ã£o de frames concluÃ­da</span>
+                  </div>
+                  <div class="progress-step">
+                    <span class="step-icon">â</span>
+                    <span class="step-text step-done">ClassificaÃ§Ã£o por IA</span>
+                  </div>
+                  <div class="progress-step">
+                    <span class="step-icon" style="animation:spin 1s linear infinite;display:inline-block">â</span>
+                    <span class="step-text step-active">Segmentando pontos (73%)...</span>
+                  </div>
+                  <div class="progress-step">
+                    <span class="step-icon">â³</span>
+                    <span class="step-text">Exportando vÃ­deo editado</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Points found so far -->
+              <div class="points-list">
+                <div class="points-header">
+                  <span>â¡ 17 pontos detectados</span>
+                  <span style="font-size:0.72rem;color:var(--grey-400)">Toque para ajustar</span>
+                </div>
+                <div class="point-item">
+                  <div class="point-num">1</div>
+                  <div class="point-info">
+                    <div class="point-duration">12s Â· Rally intenso</div>
+                    <div class="point-time">00:03:14 â 00:03:26</div>
+                  </div>
+                  <span class="point-edit">â</span>
+                </div>
+                <div class="point-item">
+                  <div class="point-num">2</div>
+                  <div class="point-info">
+                    <div class="point-duration">8s Â· Ponto rã¡pido</div>
+                    <div class="point-time">00:05:41 â 00:05:49</div>
+                  </div>
+                  <span class="point-edit">â</span>
+                </div>
+                <div class="point-item">
+                  <div class="point-num">3</div>
+                  <div class="point-info">
+                    <div class="point-duration">23s Â· Rally longo</div>
+                    <div class="point-time">00:07:02 â 00:07:25</div>
+                  </div>
+                  <span class="point-edit">â</span>
+                </div>
+                <div class="point-item" style="opacity:0.4">
+                  <div class="point-num">4</div>
+                  <div class="point-info">
+                    <div class="point-duration">Â·Â·Â· detectando Â·Â·Â·</div>
+                    <div class="point-time">analisando</div>
+                  </div>
+                  <span class="point-edit">â³</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- âââââââââââ SHOT TRACKING âââââââââââ -->
+        <div class="screen" id="screen-tracking">
+          <div style="flex:1;display:flex;flex-direction:column;background:#0d0d0d;overflow:hidden;">
+
+            <!-- Video com overlay de tracking -->
+            <div style="position:relative;background:#0d1a0d;flex-shrink:0;" id="trackingVideoArea">
+
+              <!-- Quadra renderizada em SVG como fundo do "vÃ­deo" -->
+              <svg id="trackingSVG" viewBox="0 0 292 165" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+                <!-- Fundo da quadra hard court -->
+                <defs>
+                  <linearGradient id="courtGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1a5276"/>
+                    <stop offset="100%" stop-color="#154360"/>
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Fundo geral -->
+                <rect width="292" height="165" fill="#1a1a2e"/>
+                <!-- Ãrea da quadra -->
+                <rect x="30" y="10" width="232" height="145" fill="url(#courtGrad)" rx="1"/>
+                <!-- Fundo das Ã¡reas de serviÃ§o -->
+                <rect x="30" y="10" width="232" height="72" fill="#1a6091" opacity="0.5"/>
+
+                <!-- Linhas da quadra -->
+                <g stroke="white" stroke-width="1.2" fill="none" opacity="0.9">
+                  <!-- RetÃ¢ngulo externo -->
+                  <rect x="30" y="10" width="232" height="145"/>
+                  <!-- Linha de fundo duplas -->
+                  <line x1="30" y1="16" x2="262" y2="16"/>
+                  <line x1="30" y1="149" x2="262" y2="149"/>
+                  <!-- Linha central vertical (meio) -->
+                  <line x1="146" y1="10" x2="146" y2="155"/>
+                  <!-- Linha de serviÃ§o -->
+                  <line x1="76" y1="10" x2="76" y2="155"/>
+                  <line x1="216" y1="10" x2="216" y2="155"/>
+                  <!-- Linha central de serviÃ§o (T) -->
+                  <line x1="76" y1="82" x2="216" y2="82"/>
+                  <!-- Linha central horizontal -->
+                  <line x1="30" y1="82" x2="262" y2="82"/>
+                  <!-- Ãreas de alley (duplas) -->
+                  <line x1="30" y1="30" x2="262" y2="30"/>
+                  <line x1="30" y1="135" x2="262" y2="135"/>
+                  <!-- Net -->
+                  <line x1="30" y1="82" x2="262" y2="82" stroke="white" stroke-width="2.5" opacity="1"/>
+                  <!-- Net posts -->
+                  <line x1="30" y1="75" x2="30" y2="89" stroke="white" stroke-width="3"/>
+                  <line x1="262" y1="75" x2="262" y2="89" stroke="white" stroke-width="3"/>
+                </g>
+
+                <!-- Sombra/perspectiva da quadra -->
+                <line x1="30" y1="155" x2="0" y2="165" stroke="#0d0d0d" stroke-width="4"/>
+                <line x1="262" y1="155" x2="292" y2="165" stroke="#0d0d0d" stroke-width="4"/>
+
+                <!-- ââ JOGADORES ââ -->
+                <!-- Jogador 1 (lado de cima - adversÃ¡rio) -->
+                <g id="player1" transform="translate(146, 45)">
+                  <!-- sombra -->
+                  <ellipse cx="0" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.4)"/>
+                  <!-- corpo -->
+                  <ellipse cx="0" cy="8" rx="5" ry="7" fill="#E74C3C"/>
+                  <!-- cabeÃ§a -->
+                  <circle cx="0" cy="0" r="4.5" fill="#FDBCB4"/>
+                  <!-- raquete -->
+                  <ellipse cx="8" cy="5" rx="5" ry="3.5" fill="none" stroke="#E74C3C" stroke-width="1.5"/>
+                  <line x1="3" y1="7" x2="8" y2="5" stroke="#333" stroke-width="1"/>
+                </g>
+
+                <!-- Jogador 2 (lado de baixo - usuÃ¡rio) -->
+                <g id="player2" transform="translate(120, 128)">
+                  <!-- sombra -->
+                  <ellipse cx="0" cy="18" rx="8" ry="3" fill="rgba(0,0,0,0.4)"/>
+                  <!-- corpo -->
+                  <ellipse cx="0" cy="8" rx="5" ry="7" fill="#27AE60"/>
+                  <!-- cabeÃ§a -->
+                  <circle cx="0" cy="0" r="4.5" fill="#FDBCB4"/>
+                  <!-- raquete (backhand - pra direita) -->
+                  <ellipse cx="-8" cy="5" rx="5" ry="3.5" fill="none" stroke="#27AE60" stroke-width="1.5"/>
+                  <line x1="-3" y1="7" x2="-8" y2="5" stroke="#333" stroke-width="1"/>
+                </g>
+
+                <!-- ââ TRAJETÃRIA DA BOLA ââ -->
+                <!-- TrajetÃ³ria anterior (fade) -->
+                <path id="ballTrail" d="M 120 128 Q 100 90 85 60 Q 75 40 95 30"
+                      fill="none" stroke="#FFC107" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.4"/>
+                <!-- TrajetÃ³ria atual - backhand cross-court -->
+                <path id="ballPath" d="M 120 128 Q 80 100 65 70"
+                      fill="none" stroke="#FFC107" stroke-width="2" opacity="0.8" filter="url(#glow)"/>
+
+                <!-- Bounce points anteriores -->
+                <circle cx="95" cy="30" r="3" fill="#FFC107" opacity="0.3"/>
+                <circle cx="85" cy="60" r="3" fill="#FFC107" opacity="0.5"/>
+
+                <!-- Bola animada -->
+                <circle id="ball" cx="65" cy="70" r="4" fill="#FFC107" filter="url(#glow)">
+                  <animate attributeName="cx" values="120;95;65;50" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
+                  <animate attributeName="cy" values="128;60;70;25" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
+                  <animate attributeName="r" values="4;3;4;3" dur="1.8s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Rastro da bola -->
+                <circle cx="80" cy="90" r="3" fill="#FFC107" opacity="0.25"/>
+                <circle cx="100" cy="108" r="2.5" fill="#FFC107" opacity="0.15"/>
+
+                <!-- ââ BADGES DE OVERLAY ââ -->
+                <!-- Badge de tipo de golpe + velocidade -->
+                <g transform="translate(4, 130)">
+                  <rect width="90" height="30" rx="5" fill="rgba(0,0,0,0.75)"/>
+                  <text x="8" y="12" font-family="Arial" font-size="7.5" font-weight="bold" fill="#FFC107">BACKHAND</text>
+                  <text x="8" y="24" font-family="Arial" font-size="9" font-weight="bold" fill="white">87 km/h</text>
+                  <text x="55" y="24" font-family="Arial" font-size="6.5" fill="#A5D6A7">TOPSPIN</text>
+                </g>
+
+                <!-- Badge IN/OUT -->
+                <g transform="translate(200, 130)">
+                  <rect width="38" height="18" rx="4" fill="#27AE60"/>
+                  <text x="5" y="12.5" font-family="Arial" font-size="8" font-weight="bold" fill="white">â IN</text>
+                </g>
+
+                <!-- Ponto de bounce marcado na quadra -->
+                <g>
+                  <circle cx="50" cy="28" r="5" fill="none" stroke="#FFC107" stroke-width="1.5" opacity="0.8"/>
+                  <circle cx="50" cy="28" r="2" fill="#FFC107" opacity="0.8"/>
+                </g>
+
+                <!-- Logo AceVision (watermark) -->
+                <text x="188" y="158" font-family="Arial" font-size="6" fill="rgba(255,255,255,0.35)" font-weight="bold">AceVision AI</text>
+              </svg>
+
+              <!-- Score overlay no topo do vÃ­deo -->
+              <div style="position:absolute;top:0;left:0;right:0;background:rgba(0,0,0,0.6);padding:4px 8px;display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#E74C3C;"></div>
+                  <span style="color:white;font-size:9px;font-weight:700;">Rafael</span>
+                  <span style="color:white;font-size:10px;font-weight:900;margin-left:4px;">3  40</span>
+                </div>
+                <div style="background:rgba(255,193,7,0.2);border:1px solid #FFC107;border-radius:4px;padding:1px 6px;">
+                  <span style="color:#FFC107;font-size:8px;font-weight:800;">â AO VIVO</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="color:white;font-size:10px;font-weight:900;">1  15</span>
+                  <div style="width:8px;height:8px;border-radius:50%;background:#27AE60;"></div>
+                  <span style="color:white;font-size:9px;font-weight:700;">Felipe</span>
+                </div>
+              </div>
+
+              <!-- Controles de playback -->
+              <div style="background:rgba(0,0,0,0.8);padding:5px 8px;display:flex;align-items:center;gap:8px;">
+                <span style="color:white;font-size:14px;">â®</span>
+                <span style="color:white;font-size:16px;">â¸</span>
+                <span style="color:white;font-size:14px;">â­</span>
+                <!-- Timeline -->
+                <div style="flex:1;height:3px;background:#444;border-radius:2px;position:relative;">
+                  <div style="width:38%;height:100%;background:var(--green);border-radius:2px;"></div>
+                  <div style="position:absolute;left:38%;top:-3px;width:9px;height:9px;background:white;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 4px rgba(0,0,0,0.5);"></div>
+                </div>
+                <span style="color:white;font-size:9px;font-weight:600;white-space:nowrap;">00:31 / 01:23</span>
+              </div>
+            </div>
+
+            <!-- Painel inferior: mini-mapa + stats rÃ¡pidos -->
+            <div style="flex:1;display:flex;gap:0;overflow:hidden;background:#111;">
+
+              <!-- Mini-mapa da quadra (top-down) -->
+              <div style="flex:1;padding:8px 6px 8px 8px;display:flex;flex-direction:column;gap:4px;">
+                <div style="font-size:8px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Radar da Quadra</div>
+                <svg viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;flex:1;background:#154360;border-radius:6px;border:1px solid #1a5276;">
+                  <!-- Fundo quadra -->
+                  <rect width="110" height="80" fill="#154360" rx="4"/>
+
+                  <!-- Linhas da quadra top-down -->
+                  <g stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none">
+                    <rect x="8" y="4" width="94" height="72"/>
+                    <line x1="55" y1="4" x2="55" y2="76"/>
+                    <line x1="8" y1="40" x2="102" y2="40"/>
+                    <rect x="27" y="4" width="56" height="36"/>
+                    <rect x="27" y="40" width="56" height="36"/>
+                    <line x1="55" y1="4" x2="55" y2="76"/>
+                    <!-- Alley lines -->
+                    <line x1="8" y1="12" x2="102" y2="12"/>
+                    <line x1="8" y1="68" x2="102" y2="68"/>
+                  </g>
+
+                  <!-- Heatmap de bounces do jogador vermelho (Rafael) - lado de cima -->
+                  <ellipse cx="42" cy="18" rx="9" ry="6" fill="rgba(231,76,60,0.25)"/>
+                  <ellipse cx="70" cy="22" rx="7" ry="5" fill="rgba(231,76,60,0.2)"/>
+                  <ellipse cx="35" cy="28" rx="5" ry="4" fill="rgba(231,76,60,0.15)"/>
+
+                  <!-- Heatmap de bounces do jogador verde (Felipe) - lado de baixo -->
+                  <ellipse cx="60" cy="60" rx="10" ry="6" fill="rgba(39,174,96,0.25)"/>
+                  <ellipse cx="38" cy="55" rx="8" ry="5" fill="rgba(39,174,96,0.2)"/>
+                  <ellipse cx="72" cy="65" rx="6" ry="4" fill="rgba(39,174,96,0.15)"/>
+
+                  <!-- Pontos de impacto (bounce markers) -->
+                  <!-- Rafael's shots bouncing in Felipe's side -->
+                  <circle cx="60" cy="58" r="2" fill="#E74C3C" opacity="0.8"/>
+                  <circle cx="45" cy="62" r="2" fill="#E74C3C" opacity="0.7"/>
+                  <circle cx="72" cy="55" r="2" fill="#E74C3C" opacity="0.6"/>
+                  <circle cx="38" cy="52" r="1.5" fill="#E74C3C" opacity="0.5"/>
+                  <circle cx="65" cy="67" r="1.5" fill="#E74C3C" opacity="0.5"/>
+
+                  <!-- Felipe's shots bouncing in Rafael's side -->
+                  <circle cx="40" cy="20" r="2" fill="#27AE60" opacity="0.8"/>
+                  <circle cx="68" cy="16" r="2" fill="#27AE60" opacity="0.7"/>
+                  <circle cx="52" cy="26" r="2" fill="#27AE60" opacity="0.6"/>
+                  <circle cx="78" cy="22" r="1.5" fill="#27AE60" opacity="0.5"/>
+                  <!-- Current bounce being tracked -->
+                  <circle cx="35" cy="14" r="3" fill="#FFC107" opacity="0.9"/>
+                  <circle cx="35" cy="14" r="5" fill="none" stroke="#FFC107" stroke-width="1" opacity="0.5">
+                    <animate attributeName="r" values="3;8;3" dur="1.2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.8;0;0.8" dur="1.2s" repeatCount="indefinite"/>
+                  </circle>
+
+                  <!-- Jogadores no mapa -->
+                  <circle cx="55" cy="28" r="4" fill="#E74C3C"/>
+                  <text x="55" y="31" text-anchor="middle" font-size="5" font-weight="bold" fill="white">R</text>
+                  <circle cx="48" cy="58" r="4" fill="#27AE60"/>
+                  <text x="48" y="61" text-anchor="middle" font-size="5" font-weight="bold" fill="white">F</text>
+
+                  <!-- TrajetÃ³ria do Ãºltimo golpe -->
+                  <path d="M 48 58 Q 40 40 35 14" fill="none" stroke="#FFC107" stroke-width="1.2" stroke-dasharray="2,1.5" opacity="0.8"/>
+
+                  <!-- Legenda -->
+                  <circle cx="12" cy="77" r="2" fill="#E74C3C"/>
+                  <text x="16" y="79.5" font-size="4.5" fill="#ccc">Rafael</text>
+                  <circle cx="40" cy="77" r="2" fill="#27AE60"/>
+                  <text x="44" y="79.5" font-size="4.5" fill="#ccc">Felipe</text>
+                  <circle cx="67" cy="77" r="2" fill="#FFC107"/>
+                  <text x="71" y="79.5" font-size="4.5" fill="#ccc">Ãltimo</text>
+                </svg>
+              </div>
+
+              <!-- Stats laterais rÃ¡pidos -->
+              <div style="width:96px;padding:8px 8px 8px 4px;display:flex;flex-direction:column;gap:5px;">
+                <div style="font-size:8px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Golpes</div>
+
+                <!-- Stat rows -->
+                <div style="background:#1a1a1a;border-radius:5px;padding:5px 6px;">
+                  <div style="font-size:7px;color:#888;margin-bottom:1px;">Forehand</div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <div style="flex:1;height:3px;background:#333;border-radius:2px;">
+                      <div style="width:62%;height:100%;background:#27AE60;border-radius:2px;"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:800;color:white;">18</span>
+                  </div>
+                </div>
+
+                <div style="background:#1a1a1a;border-radius:5px;padding:5px 6px;">
+                  <div style="font-size:7px;color:#888;margin-bottom:1px;">Backhand</div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <div style="flex:1;height:3px;background:#333;border-radius:2px;">
+                      <div style="width:45%;height:100%;background:#3498DB;border-radius:2px;"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:800;color:white;">13</span>
+                  </div>
+                </div>
+
+                <div style="background:#1a1a1a;border-radius:5px;padding:5px 6px;">
+                  <div style="font-size:7px;color:#888;margin-bottom:1px;">Saque</div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <div style="flex:1;height:3px;background:#333;border-radius:2px;">
+                      <div style="width:28%;height:100%;background:#9B59B6;border-radius:2px;"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:800;color:white;">8</span>
+                  </div>
+                </div>
+
+                <div style="background:#1a1a1a;border-radius:5px;padding:5px 6px;">
+                  <div style="font-size:7px;color:#888;margin-bottom:1px;">Volley</div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <div style="flex:1;height:3px;background:#333;border-radius:2px;">
+                      <div style="width:14%;height:100%;background:#E67E22;border-radius:2px;"></div>
+                    </div>
+                    <span style="font-size:8px;font-weight:800;color:white;">4</span>
+                  </div>
+                </div>
+
+                <!-- Velocidade mÃ©dia -->
+                <div style="background:#1e2d1e;border:1px solid #27AE60;border-radius:5px;padding:5px 6px;margin-top:2px;">
+                  <div style="font-size:7px;color:#A5D6A7;margin-bottom:1px;">Vel. mÃ©dia</div>
+                  <div style="font-size:14px;font-weight:900;color:#27AE60;line-height:1;">89</div>
+                  <div style="font-size:6.5px;color:#A5D6A7;">km/h</div>
+                </div>
+
+                <!-- MÃ¡xima -->
+                <div style="background:#2d1e1e;border:1px solid #E74C3C;border-radius:5px;padding:5px 6px;">
+                  <div style="font-size:7px;color:#F1948A;margin-bottom:1px;">Vel. max</div>
+                  <div style="font-size:14px;font-weight:900;color:#E74C3C;line-height:1;">142</div>
+                  <div style="font-size:6.5px;color:#F1948A;">km/h</div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- âââââââââââ DASHBOARD âââââââââââ -->
+        <div class="screen" id="screen-dashboard">
+          <div style="flex:1;display:flex;flex-direction:column;background:var(--grey-50);overflow:hidden;">
+
+            <div style="background:var(--green);padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+              <div>
+                <div style="color:white;font-size:1rem;font-weight:800;">ð EstatÃ­sticas</div>
+                <div style="color:rgba(255,255,255,0.75);font-size:0.68rem;">Partida vs Rafael Â· 23 jun</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.2);border-radius:8px;padding:4px 8px;color:white;font-size:0.7rem;font-weight:700;">Exportar PDF</div>
+            </div>
+
+            <div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;padding-bottom:16px;">
+
+              <!-- Resumo da partida -->
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <div style="background:white;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow);">
+                  <div style="font-size:1.3rem;font-weight:900;color:var(--green-dark);">43</div>
+                  <div style="font-size:0.62rem;color:var(--grey-500);margin-top:2px;">Total<br>Golpes</div>
+                </div>
+                <div style="background:white;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow);">
+                  <div style="font-size:1.3rem;font-weight:900;color:var(--blue);">8</div>
+                  <div style="font-size:0.62rem;color:var(--grey-500);margin-top:2px;">Winners</div>
+                </div>
+                <div style="background:white;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow);">
+                  <div style="font-size:1.3rem;font-weight:900;color:#E74C3C;">5</div>
+                  <div style="font-size:0.62rem;color:var(--grey-500);margin-top:2px;">Erros<br>NF</div>
+                </div>
+              </div>
+
+              <!-- GrÃ¡fico de golpes por tipo (barras horizontais) -->
+              <div style="background:white;border-radius:10px;padding:12px;box-shadow:var(--shadow);">
+                <div style="font-size:0.75rem;font-weight:800;color:var(--grey-800);margin-bottom:10px;">DistribuiÃ§Ã£o de Golpes</div>
+
+                <!-- Forehand -->
+                <div style="margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                    <span style="font-size:0.7rem;color:var(--grey-700);font-weight:600;">Forehand</span>
+                    <span style="font-size:0.7rem;font-weight:800;color:#27AE60;">18 Â· 42%</span>
+                  </div>
+                  <div style="height:8px;background:var(--grey-100);border-radius:4px;overflow:hidden;">
+                    <div style="width:42%;height:100%;background:linear-gradient(90deg,#27AE60,#2ECC71);border-radius:4px;"></div>
+                  </div>
+                </div>
+
+                <!-- Backhand -->
+                <div style="margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                    <span style="font-size:0.7rem;color:var(--grey-700);font-weight:600;">Backhand</span>
+                    <span style="font-size:0.7rem;font-weight:800;color:#3498DB;">13 Â· 30%</span>
+                  </div>
+                  <div style="height:8px;background:var(--grey-100);border-radius:4px;overflow:hidden;">
+                    <div style="width:30%;height:100%;background:linear-gradient(90deg,#1565C0,#3498DB);border-radius:4px;"></div>
+                  </div>
+                </div>
+
+                <!-- Saque -->
+                <div style="margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                    <span style="font-size:0.7rem;color:var(--grey-700);font-weight:600;">Saque</span>
+                    <span style="font-size:0.7rem;font-weight:800;color:#9B59B6;">8 Â· 19%</span>
+                  </div>
+                  <div style="height:8px;background:var(--grey-100);border-radius:4px;overflow:hidden;">
+                    <div style="width:19%;height:100%;background:linear-gradient(90deg,#7D3C98,#9B59B6);border-radius:4px;"></div>
+                  </div>
+                </div>
+
+                <!-- Volley -->
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                    <span style="font-size:0.7rem;color:var(--grey-700);font-weight:600;">Volley</span>
+                    <span style="font-size:0.7rem;font-weight:800;color:#E67E22;">4 Â· 9%</span>
+                  </div>
+                  <div style="height:8px;background:var(--grey-100);border-radius:4px;overflow:hidden;">
+                    <div style="width:9%;height:100%;background:linear-gradient(90deg,#D35400,#E67E22);border-radius:4px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Velocidades -->
+              <div style="background:white;border-radius:10px;padding:12px;box-shadow:var(--shadow);">
+                <div style="font-size:0.75rem;font-weight:800;color:var(--grey-800);margin-bottom:10px;">â¡ Velocidades (km/h)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+
+                  <div style="background:var(--green-bg);border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:0.6rem;color:var(--green-dark);font-weight:700;margin-bottom:2px;">FOREHAND</div>
+                    <div style="font-size:1.2rem;font-weight:900;color:var(--green-dark);">112</div>
+                    <div style="font-size:0.58rem;color:var(--green);">mÃ¡x Â· mÃ©dia 89</div>
+                  </div>
+
+                  <div style="background:var(--blue-light);border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:0.6rem;color:var(--blue);font-weight:700;margin-bottom:2px;">BACKHAND</div>
+                    <div style="font-size:1.2rem;font-weight:900;color:var(--blue);">87</div>
+                    <div style="font-size:0.58rem;color:#42A5F5;">mÃ¡x Â· mÃ©dia 71</div>
+                  </div>
+
+                  <div style="background:#F3E5F5;border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:0.6rem;color:#6A1B9A;font-weight:700;margin-bottom:2px;">SAQUE</div>
+                    <div style="font-size:1.2rem;font-weight:900;color:#6A1B9A;">142</div>
+                    <div style="font-size:0.58rem;color:#9B59B6;">mÃ¡x Â· mÃ©dia 128</div>
+                  </div>
+
+                  <div style="background:#FFF3E0;border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:0.6rem;color:#E65100;font-weight:700;margin-bottom:2px;">VOLLEY</div>
+                    <div style="font-size:1.2rem;font-weight:900;color:#E65100;">68</div>
+                    <div style="font-size:0.58rem;color:#FF9800;">mÃ¡x Â· mÃ©dia 55</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Heatmap da quadra top-down (posicionamento) -->
+              <div style="background:white;border-radius:10px;padding:12px;box-shadow:var(--shadow);">
+                <div style="font-size:0.75rem;font-weight:800;color:var(--grey-800);margin-bottom:8px;">ðº Mapa de Calor â Pontos de Quique</div>
+                <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:6px;">
+                  <!-- Fundo -->
+                  <rect width="260" height="120" fill="#154360" rx="4"/>
+
+                  <!-- Linhas da quadra -->
+                  <g stroke="rgba(255,255,255,0.5)" stroke-width="0.8" fill="none">
+                    <rect x="10" y="5" width="240" height="110"/>
+                    <line x1="130" y1="5" x2="130" y2="115"/>
+                    <line x1="10" y1="60" x2="250" y2="60"/>
+                    <rect x="55" y="5" width="150" height="55"/>
+                    <rect x="55" y="60" width="150" height="55"/>
+                    <line x1="10" y1="18" x2="250" y2="18"/>
+                    <line x1="10" y1="102" x2="250" y2="102"/>
+                  </g>
+
+                  <!-- Heatmap blobs (Rafael's shots landing in Felipe's side) -->
+                  <radialGradient id="hotRed" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#E74C3C" stop-opacity="0.7"/>
+                    <stop offset="100%" stop-color="#E74C3C" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="hotGreen" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#27AE60" stop-opacity="0.7"/>
+                    <stop offset="100%" stop-color="#27AE60" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="hotYellow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F39C12" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#F39C12" stop-opacity="0"/>
+                  </radialGradient>
+
+                  <!-- Zonas quentes - golpes de Rafael caindo no campo de Felipe (metade de baixo) -->
+                  <ellipse cx="100" cy="82" rx="28" ry="18" fill="url(#hotRed)"/>
+                  <ellipse cx="155" cy="92" rx="22" ry="14" fill="url(#hotRed)" opacity="0.8"/>
+                  <ellipse cx="75" cy="95" rx="18" ry="12" fill="url(#hotYellow)" opacity="0.6"/>
+                  <ellipse cx="185" cy="78" rx="15" ry="10" fill="url(#hotRed)" opacity="0.5"/>
+
+                  <!-- Zonas quentes - golpes de Felipe caindo no campo de Rafael (metade de cima) -->
+                  <ellipse cx="90" cy="32" rx="22" ry="14" fill="url(#hotGreen)"/>
+                  <ellipse cx="165" cy="26" rx="18" ry="12" fill="url(#hotGreen)" opacity="0.8"/>
+                  <ellipse cx="50" cy="42" rx="16" ry="10" fill="url(#hotYellow)" opacity="0.5"/>
+                  <ellipse cx="200" cy="38" rx="14" ry="9" fill="url(#hotGreen)" opacity="0.6"/>
+
+                  <!-- Legenda inline -->
+                  <rect x="10" y="107" width="8" height="8" fill="#E74C3C" rx="2" opacity="0.8"/>
+                  <text x="21" y="114" font-size="6" fill="#ccc">Rafael atacou</text>
+                  <rect x="80" y="107" width="8" height="8" fill="#27AE60" rx="2" opacity="0.8"/>
+                  <text x="91" y="114" font-size="6" fill="#ccc">Felipe atacou</text>
+                  <rect x="155" y="107" width="8" height="8" fill="#F39C12" rx="2" opacity="0.6"/>
+                  <text x="166" y="114" font-size="6" fill="#ccc">Neutro</text>
+                </svg>
+              </div>
+
+              <!-- Resultado do ponto -->
+              <div style="background:white;border-radius:10px;padding:12px;box-shadow:var(--shadow);">
+                <div style="font-size:0.75rem;font-weight:800;color:var(--grey-800);margin-bottom:8px;">ð Resultado dos Rallies</div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <!-- Rafael -->
+                  <div style="flex:1;text-align:center;">
+                    <div style="font-size:0.65rem;color:#E74C3C;font-weight:700;margin-bottom:4px;">Rafael</div>
+                    <div style="display:flex;flex-direction:column;gap:3px;">
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Winners</span><span style="font-weight:800;color:#E74C3C;">5</span></div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Erros NF</span><span style="font-weight:800;color:var(--grey-500);">4</span></div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Aces</span><span style="font-weight:800;color:#E74C3C;">2</span></div>
+                    </div>
+                  </div>
+                  <!-- Divider vertical -->
+                  <div style="width:1px;background:var(--grey-200);align-self:stretch;"></div>
+                  <!-- Felipe -->
+                  <div style="flex:1;text-align:center;">
+                    <div style="font-size:0.65rem;color:#27AE60;font-weight:700;margin-bottom:4px;">Felipe</div>
+                    <div style="display:flex;flex-direction:column;gap:3px;">
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Winners</span><span style="font-weight:800;color:#27AE60;">3</span></div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Erros NF</span><span style="font-weight:800;color:var(--grey-500);">6</span></div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.65rem;"><span style="color:var(--grey-600);">Aces</span><span style="font-weight:800;color:#27AE60;">1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- scroll area -->
+
+          </div>
+        </div>
+
+        <!-- âââââââââââ PROFILE âââââââââââ -->
+        <div class="screen" id="screen-profile">
+          <div class="profile-screen">
+            <div class="profile-header-bg">
+              <div class="profile-avatar">F</div>
+              <div class="profile-name">Felipe Lima</div>
+              <div class="profile-email">felipelima2602@gmail.com</div>
+              <div class="plan-badge">â­ Free</div>
+            </div>
+
+            <div class="profile-content">
+              <!-- Stats -->
+              <div class="profile-stats-row">
+                <div class="profile-stat"><div class="val">7</div><div class="lbl">VÃ­deos</div></div>
+                <div class="profile-stat"><div class="val">142</div><div class="lbl">Pontos</div></div>
+                <div class="profile-stat"><div class="val">2/mÃªs</div><div class="lbl">Limite</div></div>
+              </div>
+
+              <!-- Upgrade card -->
+              <div class="upgrade-card">
+                <h4>ð Upgrade para Pro</h4>
+                <p>10 vÃ­deos/mÃªs + tracking de golpes + exportaÃ§Ã£o em 1080p</p>
+                <button class="upgrade-btn">Ver Planos â R$29,90/mÃªs</button>
+              </div>
+
+              <!-- Menu -->
+              <div class="menu-section">
+                <div class="menu-item">
+                  <span class="menu-icon">â</span>
+                  <span class="menu-text">ConfiguraÃ§Ãµes</span>
+                  <span class="menu-arrow">âº</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-icon">ð³</span>
+                  <span class="menu-text">Assinatura & Planos</span>
+                  <span class="menu-arrow">âº</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-icon">ð</span>
+                  <span class="menu-text">NotificaÃ§Ãµes</span>
+                  <span class="menu-arrow">âº</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-icon">â</span>
+                  <span class="menu-text">Ajuda & Suporte</span>
+                  <span class="menu-arrow">âº</span>
+                </div>
+                <div class="menu-item danger">
+                  <span class="menu-icon">ðª</span>
+                  <span class="menu-text">Sair</span>
+                  <span class="menu-arrow">âº</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Bottom nav -->
+            <div class="bottom-nav">
+              <div class="nav-item">
+                <div class="nav-icon">ð </div>
+                <span>InÃ­cio</span>
+              </div>
+              <div class="nav-item">
+                <div class="nav-icon">ð¬</div>
+                <span>VÃ­deos</span>
+              </div>
+              <div class="nav-item">
+                <div class="nav-icon">ð</div>
+                <span>AnÃ¡lises</span>
+              </div>
+              <div class="nav-item active">
+                <div class="nav-icon-bg"><div class="nav-icon">ð¤</div></div>
+                <span>Perfil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- phone-screen -->
+    </div><!-- phone -->
+    <span class="phone-label" id="screenLabel">Splash Screen</span>
+  </div>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Cor PrimÃ¡ria (Tennis Green)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> Cor SecundÃ¡ria (Court Blue)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div> Acento (Ball Yellow)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--grey-300)"></div> Material Design 3</div>
+</div>
+
+<script>
+  const screens = {
+    splash:    { label: 'Splash Screen' },
+    login:     { label: 'Login' },
+    home:      { label: 'Home â Lista de VÃ­deos' },
+    upload:    { label: 'Upload â Novo VÃ­deo' },
+    analysis:  { label: 'AnÃ¡lise de VÃ­deo' },
+    tracking:  { label: 'ð¯ Shot Tracking â Fase 2 (IA)' },
+    dashboard: { label: 'ð Dashboard de EstatÃ­sticas' },
+    profile:   { label: 'Perfil do UsuÃ¡rio' },
+  };
+
+  function showScreen(name) {
+    // Hide all screens
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    // Show target
+    document.getElementById('screen-' + name).classList.add('active');
+    // Update button states
+    document.querySelectorAll('.screen-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    // Update label
+    document.getElementById('screenLabel').textContent = screens[name].label;
+    // Splash: hide status bar
+    const sb = document.getElementById('statusBar');
+    if (name === 'splash') {
+      sb.style.background = 'var(--green-dark)';
+    } else {
+      sb.style.background = 'var(--green)';
+    }
+  }
+</script>
+</body>
+</html>
